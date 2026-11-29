@@ -64,11 +64,27 @@ export function useNotifications(userId: string | null) {
           }, false);
 
           if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "granted") {
-            new Notification(notif.title, {
-              body: notif.message,
-              icon: "/icons/icon-192.png",
-              badge: "/icons/icon-96.png",
-            });
+            if ("serviceWorker" in navigator) {
+              navigator.serviceWorker.ready
+                .then((reg) =>
+                  reg.showNotification(notif.title, {
+                    body: notif.message,
+                    icon: "/icons/icon-192.png",
+                    badge: "/icons/icon-96.png",
+                  })
+                )
+                .catch(() => {});
+            } else {
+              try {
+                new Notification(notif.title, {
+                  body: notif.message,
+                  icon: "/icons/icon-192.png",
+                  badge: "/icons/icon-96.png",
+                });
+              } catch {
+                // Ignore browsers that forbid direct Notification constructor
+              }
+            }
           }
         }
       )

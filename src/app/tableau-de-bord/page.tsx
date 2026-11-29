@@ -337,7 +337,11 @@ export default function TableauDeBordPage() {
                   <span className="material-symbols-outlined text-base leading-none">
                     trending_up
                   </span>
-                  <span>+25 000 FCFA ce mois (+11.4%)</span>
+                  <span>
+                    {isLiveMode
+                      ? `${dashboardData.monthDelta >= 0 ? "+" : ""}${dashboardData.monthDelta.toLocaleString("fr-FR")} FCFA ce mois (${dashboardData.monthlyGrowthPct >= 0 ? "+" : ""}${dashboardData.monthlyGrowthPct}%)`
+                      : "+25 000 FCFA ce mois (+11.4%)"}
+                  </span>
                 </div>
               </div>
               {/* Motivational Insight Strip */}
@@ -527,20 +531,25 @@ export default function TableauDeBordPage() {
                 </p>
               </div>
               <span className="px-3 py-1 rounded-full bg-secondary-fixed/50 text-on-secondary-fixed-variant font-label-sm text-label-sm font-bold">
-                +11.4% ce mois
+                {isLiveMode
+                  ? `${dashboardData.monthlyGrowthPct >= 0 ? "+" : ""}${dashboardData.monthlyGrowthPct}% ce mois`
+                  : "+11.4% ce mois"}
               </span>
             </div>
             <div className="grid grid-cols-6 gap-2 sm:gap-4 items-end h-36 pt-4">
-              {[
-                { label: "Juin", pct: 42, amount: "105k" },
-                { label: "Juil", pct: 54, amount: "135k" },
-                { label: "Août", pct: 65, amount: "160k" },
-                { label: "Sept", pct: 76, amount: "188k" },
-                { label: "Oct", pct: 88, amount: "220k" },
-                { label: "Nov", pct: 100, amount: `${Math.round(displayBalance / 1000)}k` },
-              ].map((bar, idx) => (
+              {(isLiveMode && dashboardData.monthlyEvolution.length > 0
+                ? dashboardData.monthlyEvolution
+                : [
+                    { label: "Juin", pct: 42, display: "105k" },
+                    { label: "Juil", pct: 54, display: "135k" },
+                    { label: "Août", pct: 65, display: "160k" },
+                    { label: "Sept", pct: 76, display: "188k" },
+                    { label: "Oct", pct: 88, display: "220k" },
+                    { label: "Nov", pct: 100, display: `${Math.round(displayBalance / 1000)}k` },
+                  ]
+              ).map((bar, idx) => (
                 <div key={bar.label} className="flex flex-col items-center gap-1.5 h-full justify-end">
-                  <span className="text-[10px] font-bold text-primary">{bar.amount}</span>
+                  <span className="text-[10px] font-bold text-primary">{bar.display}</span>
                   <div className="w-full max-w-[44px] flex-1 flex items-end bg-surface-container-low rounded-t-xl overflow-hidden">
                     <motion.div
                       initial={{ height: 0 }}

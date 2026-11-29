@@ -496,7 +496,7 @@ export default function TransactionsPage() {
   });
 
   const selectedTx =
-    allTransactions.find((tx) => tx.id === selectedTxId) ?? allTransactions[0] ?? TRANSACTIONS[0];
+    allTransactions.find((tx) => tx.id === selectedTxId) ?? allTransactions[0] ?? (isLiveMode ? null : TRANSACTIONS[0]);
 
   return (
     <AppShell>
@@ -690,7 +690,7 @@ export default function TransactionsPage() {
                   <div className="flex items-center gap-space-xs">
                     <span className="w-2 h-2 rounded-full bg-secondary-fixed"></span>
                     <span className="font-body-sm text-body-sm text-on-surface-variant font-medium">
-                      14 transactions vérifiées COBAC
+                      {allTransactions.length} transaction{allTransactions.length > 1 ? "s" : ""} vérifiée{allTransactions.length > 1 ? "s" : ""} COBAC
                     </span>
                   </div>
                 </div>
@@ -1005,7 +1005,7 @@ export default function TransactionsPage() {
                     <span className="font-body-sm text-body-sm text-on-surface-variant">
                       Affichage de <span className="font-bold text-on-surface">1</span> à{" "}
                       <span className="font-bold text-on-surface">{filteredTransactions.length}</span> sur{" "}
-                      <span className="font-bold text-on-surface">14</span> transactions enregistrées
+                      <span className="font-bold text-on-surface">{allTransactions.length}</span> transactions enregistrées
                     </span>
                     <div className="flex items-center gap-space-xs">
                       <button
@@ -1081,6 +1081,7 @@ export default function TransactionsPage() {
               {/* Right Column: Certified Digital Receipt Preview Inspector (Span 4) */}
               <div className="2xl:col-span-4 flex flex-col gap-space-md sticky top-20">
                 <AnimatePresence mode="wait">
+                  {selectedTx && (
                   <motion.div
                     key={selectedTx.id}
                     initial={{ opacity: 0, y: 10 }}
@@ -1280,6 +1281,7 @@ export default function TransactionsPage() {
                       </div>
                     </div>
                   </motion.div>
+                  )}
                 </AnimatePresence>
 
                 {/* Helpful Side Note */}

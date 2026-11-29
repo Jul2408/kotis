@@ -41,6 +41,7 @@ function playKotisNotificationSound() {
 export default function NotificationToastManager() {
   const activePopup = useKotisStore((s) => s.activePopup);
   const unreadCount = useKotisStore((s) => s.unreadNotificationsCount);
+  const soundEnabled = useKotisStore((s) => s.soundEnabled);
   const dismissPopup = useKotisStore((s) => s.dismissPopup);
 
   // Met à jour la bulle / badge de l'application PWA installée
@@ -57,16 +58,18 @@ export default function NotificationToastManager() {
     }
   }, [unreadCount]);
 
-  // Son + masquage automatique après 4.5 secondes
+  // Son (si non muté) + masquage automatique après 4.5 secondes
   useEffect(() => {
     if (!activePopup) return;
-    playKotisNotificationSound();
+    if (soundEnabled) {
+      playKotisNotificationSound();
+    }
 
     const timer = setTimeout(() => {
       dismissPopup();
     }, 4500);
     return () => clearTimeout(timer);
-  }, [activePopup, dismissPopup]);
+  }, [activePopup, soundEnabled, dismissPopup]);
 
   return (
     <AnimatePresence>

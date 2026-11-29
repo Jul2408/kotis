@@ -994,7 +994,7 @@ export default function NouveauDossierPage() {
                 className="w-full h-32 rounded-2xl bg-cover bg-center overflow-hidden shadow-sm relative flex items-end p-space-md"
                 style={{
                   backgroundImage:
-                    "url('https://lh3.googleusercontent.com/aida-public/AB6AXuAhXHGXc4FZvhbSi53NAbNae35l36iEqansnm3nhn_pYRA7iq2v8tbzTWBtX-4Cfx8mm5sxrgvFbFLOf9FE0bGUeOwcx-hJjT0XChhirTVNeECPWNHfFUJ81a6JQKHBpSKCyygnqKa3oVp6IgDxhlCY3TyE6KBPF4CF9ZWnLQvC4QHjWLH40ps2m5DrmxsBSz6xf38qYz3Nu61KszLlPy_E3o7JFm_1q5QsmVPlPA')",
+                    "url('/image/project-house.svg')",
                 }}
               >
                 <div className="absolute inset-0 bg-gradient-to-t from-on-surface/90 via-on-surface/30 to-transparent"></div>

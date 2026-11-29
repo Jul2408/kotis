@@ -1,5 +1,5 @@
-const CACHE_NAME = "kotis-v3";
-const FONT_CACHE = "kotis-fonts-v2";
+const CACHE_NAME = "kotis-v4";
+const STATIC_CACHE = "kotis-static-v4";
 const STATIC_ASSETS = [
   "/",
   "/connexion",
@@ -8,9 +8,11 @@ const STATIC_ASSETS = [
   "/offline.html",
   "/manifest.json",
   "/image/logo.png",
+  "/image/logo.jpg",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
   "/icons/apple-touch-icon.png",
+  "/fonts/MaterialSymbolsOutlined.woff2",
 ];
 
 self.addEventListener("install", (event) => {
@@ -27,7 +29,7 @@ self.addEventListener("activate", (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((k) => k !== CACHE_NAME && k !== FONT_CACHE)
+          .filter((k) => k !== CACHE_NAME && k !== STATIC_CACHE)
           .map((k) => caches.delete(k))
       )
     )
@@ -39,15 +41,36 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
   const reqUrl = new URL(event.request.url);
-  // Ignore cross-origin requests (e.g. Google avatars, external CDNs) and API/Supabase calls
   if (reqUrl.origin !== self.location.origin) return;
-  if (reqUrl.pathname.startsWith("/api/") || reqUrl.pathname.startsWith("/_next/")) return;
+  if (reqUrl.pathname.startsWith("/api/")) return;
 
-  // Network-first for same-origin pages & local assets
+  // Cache-first for immutable Next.js static chunks, CSS, fonts & local images/icons
+  if (
+    reqUrl.pathname.startsWith("/_next/static/") ||
+    reqUrl.pathname.startsWith("/fonts/") ||
+    reqUrl.pathname.startsWith("/image/") ||
+    reqUrl.pathname.startsWith("/icons/")
+  ) {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((response) => {
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(STATIC_CACHE).then((cache) => cache.put(event.request, clone));
+          }
+          return response;
+        });
+      })
+    );
+    return;
+  }
+
+  // Network-first for HTML pages
   event.respondWith(
     fetch(event.request)
       .then((response) => {
-        if (response && response.status === 200) {
+        if (response && response.status === 200 && response.type === "basic") {
           const clone = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }

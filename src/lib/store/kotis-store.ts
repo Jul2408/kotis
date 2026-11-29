@@ -67,6 +67,8 @@ interface KotisStore {
   pendingOperation: PendingOperation | null;
   storeTransactions: StoreTransaction[];
   activePopup: PopupNotification | null;
+  soundEnabled: boolean;
+  setSoundEnabled: (enabled: boolean) => void;
   setUser: (u: KotisUser | null) => void;
   setTotalBalance: (b: number) => void;
   setUnreadCount: (n: number) => void;
@@ -96,6 +98,8 @@ export const useKotisStore = create<KotisStore>()(
       pendingOperation: null,
       storeTransactions: [],
       activePopup: null,
+      soundEnabled: true,
+      setSoundEnabled: (soundEnabled) => set({ soundEnabled }),
       setUser: (user) => set({ user }),
       setTotalBalance: (totalBalance) => set({ totalBalance }),
       setUnreadCount: (unreadNotificationsCount) => set({ unreadNotificationsCount }),

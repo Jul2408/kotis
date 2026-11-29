@@ -212,7 +212,7 @@ export default function RecuSmsPage() {
 <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
 {/* Administrateur */}
 <div className="p-space-sm rounded-xl bg-surface-container-low flex items-center gap-space-sm">
-<img alt="" className="w-10 h-10 rounded-full object-cover shadow-sm" data-alt="Portrait photograph of Laurent Nguema, a middle-aged professional Cameroonian entrepreneur wearing a tailored dark blazer, sharp corporate studio lighting, clean background, African fintech executive vibe" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfGUkmeKH4RBvVaW5xxgaHwWqZmPa85AzZAFwwoGyXtsXVn9JFHO1wtiridLXA6dbn0fAL1pvML0aqGX-TrfAk5S9oJsqNrzBNiazIGt4v8nldi64ac0v4AqonB0XC578OXBq49LxB2UD5Xw91XClLE48pyk28Ec4-XEWhLQ12-vXmqNXNW9wMJz4ckEfU84_ovd6KBdseUHswl19m-6mmeXHsO9s-WdNHLac4_g"/>
+<img alt="" className="w-10 h-10 rounded-full object-cover shadow-sm" data-alt="Portrait photograph of Laurent Nguema, a middle-aged professional Cameroonian entrepreneur wearing a tailored dark blazer, sharp corporate studio lighting, clean background, African fintech executive vibe" src="/image/avatar-default.svg"/>
 <div className="flex flex-col min-w-0">
 <span className="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Initiateur / Mandataire</span>
 <span className="font-title-md text-title-md text-on-surface font-bold truncate">Laurent Nguema</span>
@@ -414,7 +414,7 @@ export default function RecuSmsPage() {
 {/* Mini-fiche d'illustration terrain agricole Obala */}
 <div className="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-xs overflow-hidden">
 <div className="relative w-full h-36 rounded-lg overflow-hidden bg-surface-container">
-<img alt="" className="w-full h-full object-cover" data-alt="A lush green aerial photograph of fertile agricultural farmland in Obala Cameroon, rich red volcanic soil, rows of sustainable plantain and cassava crops, golden late afternoon African sunlight, high clarity editorial photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLnbFcqr667O3P3ieD10XDvyoOPv01UeWuv3y_WUffqUD8I_SOaC8linqPMmPTOP8vlo1zrhEsJXJenkOMrMikOcyoPjQftF1cFSqAZKyrctwpS5v3zXIJxAs1iuRpIOE0QGHeQt-YQH6xEM0pfMeUCcpsC3SQarChHCQsry5AdBZZFBOCiHUQrl-aAiFr1hFLCWXmbEt5i9CcqhHazilMDEpcEVqsnXfF7aVPlw"/>
+<img alt="" className="w-full h-full object-cover" data-alt="A lush green aerial photograph of fertile agricultural farmland in Obala Cameroon, rich red volcanic soil, rows of sustainable plantain and cassava crops, golden late afternoon African sunlight, high clarity editorial photography" src="/image/project-farm.svg"/>
 <div className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-inverse-surface/80 backdrop-blur-sm text-inverse-on-surface font-label-sm text-label-sm font-semibold">
               Obala, Région du Centre (CMR)
             </div>

@@ -447,7 +447,7 @@ export default function JoinSalonModal({ isOpen, onClose, onOpenQrModal }: JoinS
                         <img
                           alt="Laurent Nguema"
                           className="w-10 h-10 rounded-full object-cover shadow-sm"
-                          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfGUkmeKH4RBvVaW5xxgaHwWqZmPa85AzZAFwwoGyXtsXVn9JFHO1wtiridLXA6dbn0fAL1pvML0aqGX-TrfAk5S9oJsqNrzBNiazIGt4v8nldi64ac0v4AqonB0XC578OXBq49LxB2UD5Xw91XClLE48pyk28Ec4-XEWhLQ12-vXmqNXNW9wMJz4ckEfU84_ovd6KBdseUHswl19m-6mmeXHsO9s-WdNHLac4_g"
+                          src="/image/avatar-default.svg"
                         />
                         <div className="flex flex-col min-w-0">
                           <span className="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
@@ -773,7 +773,7 @@ export default function JoinSalonModal({ isOpen, onClose, onOpenQrModal }: JoinS
                       <img
                         alt="Terrain agricole Obala Cameroun"
                         className="w-full h-full object-cover"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLnbFcqr667O3P3ieD10XDvyoOPv01UeWuv3y_WUffqUD8I_SOaC8linqPMmPTOP8vlo1zrhEsJXJenkOMrMikOcyoPjQftF1cFSqAZKyrctwpS5v3zXIJxAs1iuRpIOE0QGHeQt-YQH6xEM0pfMeUCcpsC3SQarChHCQsry5AdBZZFBOCiHUQrl-aAiFr1hFLCWXmbEt5i9CcqhHazilMDEpcEVqsnXfF7aVPlw"
+                        src="/image/project-farm.svg"
                       />
                       <div className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-inverse-surface/80 backdrop-blur-sm text-inverse-on-surface font-label-sm text-label-sm font-semibold">
                         Obala, Région du Centre (CMR)

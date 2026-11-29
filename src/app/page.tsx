@@ -1353,9 +1353,9 @@ export default function HomePage() {
                   <div>
                     <div className="flex items-center gap-space-sm mb-space-md">
                       <img
-                        alt="Portrait chaleureux d'un entrepreneur camerounais souriant sur un chantier de construction à Obala sous une douce lumière naturelle africaine, tons vert et bleu marine sobres"
+                        alt="Jean-Paul Ndoumbé"
                         className="w-14 h-14 rounded-full object-cover shadow-sm"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9v_xqxfu6TDbgdJXRHQrdr3EZ9u5dVQBHmfDb7wVQK6laMXXBCb1XUCkkZ_eUmqptBIeR3K5x01vPcvfglnBZoVsxHRHviD6o_MJMDPztaBQ-gLjlY6FmFE_oJ_L_ojHaGTlr9Tpd8uZNoap_xbAOF5Vc0HHW7uZLAtytB3svTyRhM_VZ0lG8ehfVWiX8TIIVFIgcYGXSPlCfdqWPtqevTDQrYh8MxraBGeCzaA"
+                        src="/image/avatar-jp.svg"
                       />
                       <div>
                         <h4 className="font-title-md text-title-md font-bold text-on-surface">
@@ -1391,9 +1391,9 @@ export default function HomePage() {
                   <div>
                     <div className="flex items-center gap-space-sm mb-space-md">
                       <img
-                        alt="Portrait souriant d'une commerçante dynamique de Douala Akwa dans sa boutique de tissus modernes, vêtue avec élégance professionnelle, éclairage lumineux"
+                        alt="Sandrine Eyenga"
                         className="w-14 h-14 rounded-full object-cover shadow-sm"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwgKfTL8JQNvK7nfdZsQqg3GDeFMp4-Ir8WKRqXjuHBxXaRy8r-ypGpt5MzvaElXFiUzPzWjkmIBDt3jMlzskkp1-0UOjZew_SMWaGPtQ6J_FqWee_Bw_mF09SzNvLmXuOKIbF20GkO_J5YYPZYHMNU8FTd--MB7NU8PKROCR2__9gzRsKr8uAjNBVRX9tsJX3IhU_T-0KfEoMuwQw0tmx3sNbV7UT4h-FOgqcyQ"
+                        src="/image/avatar-sandrine.svg"
                       />
                       <div>
                         <h4 className="font-title-md text-title-md font-bold text-on-surface">
@@ -1430,9 +1430,9 @@ export default function HomePage() {
                   <div>
                     <div className="flex items-center gap-space-sm mb-space-md">
                       <img
-                        alt="Portrait d'un jeune cadre camerounais sérieux en costume moderne à Bastos Yaoundé consultant son téléphone portable, ambiance architecturale contemporaine et épurée"
+                        alt="Dr. Alain Manga"
                         className="w-14 h-14 rounded-full object-cover shadow-sm"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzliK8RRTwj_G9UwIngiOPW3xj9qQpedwhMK1zQYgYEisJ4zfFcizIabMAE6jtoKdEneOKelSPKd9RJS9R3yqE77TqecViFotHFyFi4pUTaRlVFNeKFbkmTm8m3o_qIgyOb_2lgkJ_rao_skbskAWFwkcE4UPEEfImpa-nZfEstrwl7Axo4djzzTBLuefjLNISkqnW2GTL23TDlv6_li7TlRHo0Y0xlEK2NKXt2g"
+                        src="/image/avatar-alain.svg"
                       />
                       <div>
                         <h4 className="font-title-md text-title-md font-bold text-on-surface">

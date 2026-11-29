@@ -683,7 +683,7 @@ export default function FondationsPage() {
                 <img
                   alt="Avancement Matériel Chantier Terrain Akanda"
                   className="w-full sm:w-44 h-32 rounded-xl object-cover shadow-sm flex-shrink-0"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRorONhn6svt8f_bhpiSbXEjkAAq108_1xWA2yVjCVV9KJXxDY3K5RMscnrwnWeLHdI7G3NMULY0QeFt3GbUxX-W-ZAHABaMPTnzXrKYwBgbLUd8rLCrBTNO8oMDtQEmNQZLZgGEZPJbRi5gq1yzn3KkMQ-qsGaD4d3yPSxvrX3x6bqVNo0_PZW5VIbGHu0cNKGTUtDatFPzN6k1EVLbH8jpwipDY0mqVW9JbX0w"
+                  src="/image/project-house.svg"
                 />
                 <div className="flex flex-col gap-1">
                   <span className="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">

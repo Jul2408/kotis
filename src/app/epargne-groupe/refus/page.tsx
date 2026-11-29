@@ -341,7 +341,7 @@ export default function RefusPage() {
 <div className="p-space-md rounded-xl bg-surface-container-low flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm">
 <div className="flex items-center gap-space-md min-w-0">
 <div className="relative shrink-0">
-<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait professionnel de Laurent Nguema" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWucodzjmMlw4THH9NY3nBNZR_ri-O9-uHuAIghs7Bxpm-TtD8WwCb-NSA6qEyqx3mKanCHJkk9Vn4kKbm-sqNec9XaRHKra81_g7mdoVTRIZYJi1Mpm98r8_v_GGu8rojEThy_00f3D1bYOIovrOSfA335oScUWH4AB59o1fCY5Cn9Nsech3eQJ7-tcB0rdKKkwx_n3fzhuQLptqYwmHiwB3qRz-uaTBzYc19tA"/>
+<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait professionnel de Laurent Nguema" src="/image/avatar-default.svg"/>
 <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-primary flex items-center justify-center text-on-primary">
 <span className="material-symbols-outlined text-[10px]">shield</span>
 </span>
@@ -365,7 +365,7 @@ export default function RefusPage() {
 <div className="p-space-md rounded-xl bg-surface-container-low flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm">
 <div className="flex items-center gap-space-md min-w-0">
 <div className="relative shrink-0">
-<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait corporate de Marcelle Biloo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAppfv0wqnFi8i01dPvLpKd4FY45MJENMXfj8AuONPMdlviXw0Chd-E2p6h7KqS2-YxITksSrS-_j6KJvJUp7qagHcdnGRhd1-mbpcZIOWxQbhb2KBr1S1gA6NA_PPQ1QJSRnW1OjruODOollv6jaX9QE-_d0Xq-IWlB6u1D1JhLZIROnjRvngxzkwm135_WmFIQeG9VG6rM013FnC4plS5fZdiVv2_kFrzHxtoZQ"/>
+<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait corporate de Marcelle Biloo" src="/image/avatar-default.svg"/>
 </div>
 <div className="flex flex-col min-w-0">
 <span className="font-label-lg text-label-lg text-on-surface font-bold truncate">Marcelle Biloo</span>
@@ -384,7 +384,7 @@ export default function RefusPage() {
 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm">
 <div className="flex items-center gap-space-md min-w-0">
 <div className="relative shrink-0">
-<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait sérieux de Suzanne Kamga" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDw9-I6gZTrkd-9oBibiG2s2K-_yEctlETHHIqrxzQM7l43u5uA4EbjNEtXmWDOAaJjUGDq0UmW87uOdxgqW2EH9eCfDzac6WJFhn9Fg_4FQEStNMHv9gpXxRskUUOH3p5DbtKNvp_yTTsvcpNgIfBFKHhE1ASHxVV-mnlRNjsTzbsx2h387vcR2y-bkEKr-aANOLUvNpG_rHNx82_S29X3O8hty59mKAfPEFXt9w"/>
+<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait sérieux de Suzanne Kamga" src="/image/avatar-default.svg"/>
 <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-error flex items-center justify-center text-on-error">
 <span className="material-symbols-outlined text-[10px]">gavel</span>
 </span>
@@ -414,7 +414,7 @@ export default function RefusPage() {
 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm">
 <div className="flex items-center gap-space-md min-w-0">
 <div className="relative shrink-0">
-<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait du Dr André Ewane" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApRmBTq6VuWkcL71wz9D9_mMYEmL3HXZbqfLbJPk3cZIG1bfkQWwCrI07u7uvULGuSjeoANmi1PQ5iJdZBwLSExRvB_9jFCa9_V2xiP_I7xcSsK9STBlKQg6-xJYRCXP5oBasYSHOTxYJYnEC4roKDtdDbPIIRViWGkP3R2V6W7529phkaY3sNaFB1wC1W3lcn01GqJ32qBT5CbxCPqPhA0T0LjeEQXJgAzh_CCQ"/>
+<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait du Dr André Ewane" src="/image/avatar-default.svg"/>
 </div>
 <div className="flex flex-col min-w-0">
 <div className="flex items-center gap-1.5">
@@ -441,7 +441,7 @@ export default function RefusPage() {
 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm">
 <div className="flex items-center gap-space-md min-w-0">
 <div className="relative shrink-0">
-<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait de Fabrice Mballa" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUNAYK3VacSGFv3K_auKjv49sHo_J8IAGokIX932XsicxttZ3TgZBM5nIETcQK-wpk1Id-wME8DqLQ8N2JOyr_6CLv4GwXGfeNPolH9DeBnZe9KaURrDSFg58k7DeNlwc2Voj4x5ZEU81hBTXUOazoiPAasVg-mABE0V-9eJw4OJmZiX5J1qpq3NJDeGZJe6qV8-z0So4Y3mHyRvoG-wkUemIfivjCEy_u2nxLbw"/>
+<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait de Fabrice Mballa" src="/image/avatar-default.svg"/>
 <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-error text-on-error flex items-center justify-center">
 <span className="material-symbols-outlined text-[10px]">dialpad</span>
 </span>
@@ -470,7 +470,7 @@ export default function RefusPage() {
 <div className="p-space-md rounded-xl bg-surface-container-low flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm hover:bg-surface-container transition-colors">
 <div className="flex items-center gap-space-md min-w-0">
 <div className="relative shrink-0">
-<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait de Jeanne Wandji" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5fwTgiOf6cypc4v-1pjo0y-ySf-CcnvV6xyQTZw1rfCaCawjylftgy36zhNJ7n47cD_rrsgshWM-wppyviDEzDqka_q8BbuiYbmTcrWXv_03p1itXNMHhM0FoVX90NtVBB78c8808Z5B99tWayOSj-vPaU9rg01zA4d-GuAK7KmYZhyxrdNBVxdhqaiC35tOvoIjy1HFW-dzfRRyImqIiBUzuGphQWACY-c01mA"/>
+<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait de Jeanne Wandji" src="/image/avatar-default.svg"/>
 <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center">
 <span className="material-symbols-outlined text-[10px]">hourglass_empty</span>
 </span>

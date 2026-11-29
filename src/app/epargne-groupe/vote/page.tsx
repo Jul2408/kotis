@@ -343,7 +343,7 @@ export default function VotePage() {
 <div className="p-space-md rounded-xl bg-surface-container-low flex items-center justify-between gap-space-sm hover:bg-surface-container transition-colors">
 <div className="flex items-center gap-space-md min-w-0">
 <div className="relative shrink-0">
-<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait professionnel de Laurent Nguema, ingénieur et gestionnaire de patrimoine camerounais, souriant avec assurance en costume d'affaires contemporain sur fond de bureau lumineux d'Afrique centrale aux tons émeraude et ivoire." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWucodzjmMlw4THH9NY3nBNZR_ri-O9-uHuAIghs7Bxpm-TtD8WwCb-NSA6qEyqx3mKanCHJkk9Vn4kKbm-sqNec9XaRHKra81_g7mdoVTRIZYJi1Mpm98r8_v_GGu8rojEThy_00f3D1bYOIovrOSfA335oScUWH4AB59o1fCY5Cn9Nsech3eQJ7-tcB0rdKKkwx_n3fzhuQLptqYwmHiwB3qRz-uaTBzYc19tA"/>
+<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait professionnel de Laurent Nguema, ingénieur et gestionnaire de patrimoine camerounais, souriant avec assurance en costume d'affaires contemporain sur fond de bureau lumineux d'Afrique centrale aux tons émeraude et ivoire." src="/image/avatar-default.svg"/>
 <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-primary flex items-center justify-center text-on-primary">
 <span className="material-symbols-outlined text-[10px]">shield</span>
 </span>
@@ -367,7 +367,7 @@ export default function VotePage() {
 <div className="p-space-md rounded-xl bg-surface-container-low flex items-center justify-between gap-space-sm hover:bg-surface-container transition-colors">
 <div className="flex items-center gap-space-md min-w-0">
 <div className="relative shrink-0">
-<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait corporate de Marcelle Biloo, femme d'affaires camerounaise élégante avec coiffure soignée, portant un blazer vert sombre dans un environnement d'institution financière moderne aux lumières chaudes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAppfv0wqnFi8i01dPvLpKd4FY45MJENMXfj8AuONPMdlviXw0Chd-E2p6h7KqS2-YxITksSrS-_j6KJvJUp7qagHcdnGRhd1-mbpcZIOWxQbhb2KBr1S1gA6NA_PPQ1QJSRnW1OjruODOollv6jaX9QE-_d0Xq-IWlB6u1D1JhLZIROnjRvngxzkwm135_WmFIQeG9VG6rM013FnC4plS5fZdiVv2_kFrzHxtoZQ"/>
+<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait corporate de Marcelle Biloo, femme d'affaires camerounaise élégante avec coiffure soignée, portant un blazer vert sombre dans un environnement d'institution financière moderne aux lumières chaudes." src="/image/avatar-default.svg"/>
 </div>
 <div className="flex flex-col min-w-0">
 <span className="font-label-lg text-label-lg text-on-surface font-bold truncate">Marcelle Biloo</span>
@@ -385,7 +385,7 @@ export default function VotePage() {
 <div className="p-space-md rounded-xl bg-surface-container-low flex items-center justify-between gap-space-sm hover:bg-surface-container transition-colors">
 <div className="flex items-center gap-space-md min-w-0">
 <div className="relative shrink-0">
-<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait en studio du Dr André Ewane, médecin chercheur camerounais d'une cinquantaine d'années portant des lunettes modernes et une chemise en lin sobre, expression bienveillante et intellectuelle." src="https://lh3.googleusercontent.com/aida-public/AB6AXuApRmBTq6VuWkcL71wz9D9_mMYEmL3HXZbqfLbJPk3cZIG1bfkQWwCrI07u7uvULGuSjeoANmi1PQ5iJdZBwLSExRvB_9jFCa9_V2xiP_I7xcSsK9STBlKQg6-xJYRCXP5oBasYSHOTxYJYnEC4roKDtdDbPIIRViWGkP3R2V6W7529phkaY3sNaFB1wC1W3lcn01GqJ32qBT5CbxCPqPhA0T0LjeEQXJgAzh_CCQ"/>
+<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait en studio du Dr André Ewane, médecin chercheur camerounais d'une cinquantaine d'années portant des lunettes modernes et une chemise en lin sobre, expression bienveillante et intellectuelle." src="/image/avatar-default.svg"/>
 </div>
 <div className="flex flex-col min-w-0">
 <span className="font-label-lg text-label-lg text-on-surface font-bold truncate">Dr André Ewane</span>
@@ -403,7 +403,7 @@ export default function VotePage() {
 <div className="p-space-md rounded-xl bg-surface-container flex items-center justify-between gap-space-sm">
 <div className="flex items-center gap-space-md min-w-0">
 <div className="relative shrink-0">
-<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait franc et dynamique de Fabrice Mballa, jeune entrepreneur agricole à Yaoundé, regard déterminé et tenue décontractée professionnelle, lumière naturelle africaine valorisante." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUNAYK3VacSGFv3K_auKjv49sHo_J8IAGokIX932XsicxttZ3TgZBM5nIETcQK-wpk1Id-wME8DqLQ8N2JOyr_6CLv4GwXGfeNPolH9DeBnZe9KaURrDSFg58k7DeNlwc2Voj4x5ZEU81hBTXUOazoiPAasVg-mABE0V-9eJw4OJmZiX5J1qpq3NJDeGZJe6qV8-z0So4Y3mHyRvoG-wkUemIfivjCEy_u2nxLbw"/>
+<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait franc et dynamique de Fabrice Mballa, jeune entrepreneur agricole à Yaoundé, regard déterminé et tenue décontractée professionnelle, lumière naturelle africaine valorisante." src="/image/avatar-default.svg"/>
 <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
 <span className="material-symbols-outlined text-[10px]">offline_bolt</span>
 </span>
@@ -427,7 +427,7 @@ export default function VotePage() {
 <div className="p-space-md rounded-xl bg-surface-container-low flex items-center justify-between gap-space-sm hover:bg-surface-container transition-colors">
 <div className="flex items-center gap-space-md min-w-0">
 <div className="relative shrink-0">
-<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait souriant et lumineux de Jeanne Wandji, jeune cadre bancaire camerounaise, habillée avec raffinement dans les tons vert sauge et or, fond architectural moderne à Douala." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5fwTgiOf6cypc4v-1pjo0y-ySf-CcnvV6xyQTZw1rfCaCawjylftgy36zhNJ7n47cD_rrsgshWM-wppyviDEzDqka_q8BbuiYbmTcrWXv_03p1itXNMHhM0FoVX90NtVBB78c8808Z5B99tWayOSj-vPaU9rg01zA4d-GuAK7KmYZhyxrdNBVxdhqaiC35tOvoIjy1HFW-dzfRRyImqIiBUzuGphQWACY-c01mA"/>
+<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait souriant et lumineux de Jeanne Wandji, jeune cadre bancaire camerounaise, habillée avec raffinement dans les tons vert sauge et or, fond architectural moderne à Douala." src="/image/avatar-default.svg"/>
 <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center">
 <span className="material-symbols-outlined text-[10px]">qr_code_2</span>
 </span>
@@ -451,7 +451,7 @@ export default function VotePage() {
 <div className="p-space-md rounded-xl bg-surface-container-low flex items-center justify-between gap-space-sm hover:bg-surface-container transition-colors">
 <div className="flex items-center gap-space-md min-w-0">
 <div className="relative shrink-0">
-<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait sérieux d'une femme d'affaires d'expérience, Suzanne Kamga, regard critique et réfléchi, tenue traditionnelle formelle revisitée haut de gamme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDw9-I6gZTrkd-9oBibiG2s2K-_yEctlETHHIqrxzQM7l43u5uA4EbjNEtXmWDOAaJjUGDq0UmW87uOdxgqW2EH9eCfDzac6WJFhn9Fg_4FQEStNMHv9gpXxRskUUOH3p5DbtKNvp_yTTsvcpNgIfBFKHhE1ASHxVV-mnlRNjsTzbsx2h387vcR2y-bkEKr-aANOLUvNpG_rHNx82_S29X3O8hty59mKAfPEFXt9w"/>
+<img alt="" className="w-11 h-11 rounded-full object-cover" data-alt="Portrait sérieux d'une femme d'affaires d'expérience, Suzanne Kamga, regard critique et réfléchi, tenue traditionnelle formelle revisitée haut de gamme." src="/image/avatar-default.svg"/>
 </div>
 <div className="flex flex-col min-w-0">
 <span className="font-label-lg text-label-lg text-on-surface font-bold truncate">Suzanne Kamga</span>

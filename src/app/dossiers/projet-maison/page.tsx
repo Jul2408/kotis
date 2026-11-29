@@ -611,7 +611,7 @@ export default function ProjetMaisonPage() {
                 <img
                   alt="Aperçu visuel du Projet Maison"
                   className="w-full h-full object-cover"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDi5tXkoEmw5QbwtpQcVN570NA1sVCgo870mhM5M8y6iFFNj_wqo2nPHLK9gdab9ZeSgerKV_DfFp20yKmZfqIB4BFFUwZNQzjg6FxYMQbpiM-GjEBukkFWJHsqQ_U_L9ZsP_YHFMkzvJJGX03UhToqYSX70Ba4LZY7LRSEpHozBdOLc5rU0fcNir30wKmSaJVJ3wCYTYAhceNtW5lFfA626wiHo4IX5n1tEhV6eg"
+                  src="/image/project-house.svg"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-transparent" />
                 <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">

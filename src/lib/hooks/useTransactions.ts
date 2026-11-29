@@ -3,7 +3,7 @@ import { useEffect, useState, useCallback, useMemo } from "react";
 import { createClient, isSupabaseClientConfigured } from "@/lib/supabase/client";
 import { INITIAL_TRANSACTIONS, type TransactionItem } from "@/lib/kotis-data";
 
-export function useTransactions(userId: string | null, pageSize = 20) {
+export function useTransactions(userId: string | null, pageSize = 50) {
   const isLive = Boolean(userId && isSupabaseClientConfigured());
   const [transactions, setTransactions] = useState<TransactionItem[]>(isLive ? [] : INITIAL_TRANSACTIONS);
   const [loading, setLoading] = useState(isLive);
@@ -20,7 +20,7 @@ export function useTransactions(userId: string | null, pageSize = 20) {
       const to = from + pageSize - 1;
       const { data, error, count } = await supabase
         .from("transactions")
-        .select("*", { count: "exact" })
+        .select("*, tirelires(name), dossiers(title)", { count: "exact" })
         .eq("user_id", userId)
         .order("created_at", { ascending: false })
         .range(from, to);
@@ -34,17 +34,21 @@ export function useTransactions(userId: string | null, pageSize = 20) {
           sequestre: "Séquestre Notarié",
         };
         setTransactions(
-          data.map((tx) => ({
-            id: tx.id,
-            reference: tx.reference,
-            type: tx.type === "yield" ? "deposit" : tx.type,
-            title: tx.title,
-            target: tx.tirelire_id || "Portefeuille Kotis",
-            channel: channelMap[tx.channel] || "MTN MoMo *848#",
-            amount: tx.amount,
-            date: new Date(tx.created_at).toLocaleString("fr-FR"),
-            status: tx.status === "failed" ? "rejected" : tx.status,
-          }))
+          data.map((tx) => {
+            const tirelireObj = tx.tirelires as { name?: string } | null;
+            const dossierObj = tx.dossiers as { title?: string } | null;
+            return {
+              id: tx.id,
+              reference: tx.reference,
+              type: tx.type === "yield" ? "deposit" : tx.type,
+              title: tx.title,
+              target: tirelireObj?.name || dossierObj?.title || "Portefeuille Kotis",
+              channel: channelMap[tx.channel] || "MTN MoMo *848#",
+              amount: tx.amount,
+              date: new Date(tx.created_at).toLocaleString("fr-FR"),
+              status: tx.status === "failed" ? "rejected" : tx.status,
+            };
+          })
         );
       }
     } finally {
@@ -53,12 +57,32 @@ export function useTransactions(userId: string | null, pageSize = 20) {
   }, [userId, page, pageSize, supabase]);
 
   useEffect(() => {
-    if (!isLive) return;
+    if (!isLive || !userId) return;
     const t = setTimeout(() => {
       void refresh();
     }, 0);
-    return () => clearTimeout(t);
-  }, [isLive, refresh]);
+
+    const channel = supabase
+      .channel("transactions:" + userId)
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "transactions",
+          filter: `user_id=eq.${userId}`,
+        },
+        () => {
+          void refresh();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      clearTimeout(t);
+      supabase.removeChannel(channel);
+    };
+  }, [isLive, userId, refresh, supabase]);
 
   return { transactions, loading, page, setPage, totalCount, refresh };
 }
