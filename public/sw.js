@@ -1,5 +1,5 @@
-const CACHE_NAME = "kotis-v2";
-const FONT_CACHE = "kotis-fonts-v1";
+const CACHE_NAME = "kotis-v3";
+const FONT_CACHE = "kotis-fonts-v2";
 const STATIC_ASSETS = [
   "/",
   "/connexion",
@@ -15,7 +15,9 @@ const STATIC_ASSETS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS)).catch(() => {})
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(STATIC_ASSETS.map((asset) => cache.add(asset)))
+    )
   );
   self.skipWaiting();
 });
@@ -35,33 +37,13 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-  const url = event.request.url;
-  if (url.includes("/api/") || url.includes("supabase")) return;
 
-  // Cache-first for fonts and Next.js static assets so styles always load on weak networks
-  if (
-    url.includes("fonts.googleapis.com") ||
-    url.includes("fonts.gstatic.com") ||
-    url.includes("/_next/static/")
-  ) {
-    event.respondWith(
-      caches.open(FONT_CACHE).then((cache) =>
-        cache.match(event.request).then((cached) => {
-          const fetchPromise = fetch(event.request)
-            .then((networkRes) => {
-              if (networkRes && networkRes.status === 200) {
-                cache.put(event.request, networkRes.clone());
-              }
-              return networkRes;
-            })
-            .catch(() => cached);
-          return cached || fetchPromise;
-        })
-      )
-    );
-    return;
-  }
+  const reqUrl = new URL(event.request.url);
+  // Ignore cross-origin requests (e.g. Google avatars, external CDNs) and API/Supabase calls
+  if (reqUrl.origin !== self.location.origin) return;
+  if (reqUrl.pathname.startsWith("/api/") || reqUrl.pathname.startsWith("/_next/")) return;
 
+  // Network-first for same-origin pages & local assets
   event.respondWith(
     fetch(event.request)
       .then((response) => {
@@ -71,9 +53,15 @@ self.addEventListener("fetch", (event) => {
         }
         return response;
       })
-      .catch(() =>
-        caches.match(event.request).then((cached) => cached || caches.match("/offline"))
-      )
+      .catch(async () => {
+        const cached = await caches.match(event.request);
+        if (cached) return cached;
+        if (event.request.mode === "navigate") {
+          const offline = await caches.match("/offline");
+          if (offline) return offline;
+        }
+        return Response.error();
+      })
   );
 });
 
