@@ -28,6 +28,7 @@ create table if not exists public.profiles (
   updated_at timestamptz not null default now()
 );
 
+drop trigger if exists trg_profiles_updated_at on public.profiles;
 create trigger trg_profiles_updated_at
   before update on public.profiles
   for each row execute function public.handle_updated_at();
@@ -51,6 +52,7 @@ create table if not exists public.dossiers (
 );
 
 create index if not exists idx_dossiers_user on public.dossiers(user_id);
+drop trigger if exists trg_dossiers_updated_at on public.dossiers;
 create trigger trg_dossiers_updated_at
   before update on public.dossiers
   for each row execute function public.handle_updated_at();
@@ -78,6 +80,7 @@ create table if not exists public.tirelires (
 
 create index if not exists idx_tirelires_user on public.tirelires(user_id);
 create index if not exists idx_tirelires_dossier on public.tirelires(dossier_id);
+drop trigger if exists trg_tirelires_updated_at on public.tirelires;
 create trigger trg_tirelires_updated_at
   before update on public.tirelires
   for each row execute function public.handle_updated_at();
@@ -196,36 +199,51 @@ alter table public.salon_votes enable row level security;
 alter table public.savings_reminders enable row level security;
 
 -- Policies personnelles (user_id = auth.uid())
+drop policy if exists "Users view own profile" on public.profiles;
 create policy "Users view own profile" on public.profiles for select using (auth.uid() = id);
+drop policy if exists "Users update own profile" on public.profiles;
 create policy "Users update own profile" on public.profiles for update using (auth.uid() = id);
+drop policy if exists "Users insert own profile" on public.profiles;
 create policy "Users insert own profile" on public.profiles for insert with check (auth.uid() = id);
 
+drop policy if exists "Users manage own dossiers" on public.dossiers;
 create policy "Users manage own dossiers" on public.dossiers for all using (auth.uid() = user_id);
+drop policy if exists "Users read own tirelires" on public.tirelires;
 create policy "Users read own tirelires" on public.tirelires for select using (auth.uid() = user_id);
+drop policy if exists "Users create own tirelires" on public.tirelires;
 create policy "Users create own tirelires" on public.tirelires for insert with check (auth.uid() = user_id and current_amount = 0);
+drop policy if exists "Users read own transactions" on public.transactions;
 create policy "Users read own transactions" on public.transactions for select using (auth.uid() = user_id);
+drop policy if exists "Users manage own notifications" on public.notifications;
 create policy "Users manage own notifications" on public.notifications for all using (auth.uid() = user_id);
+drop policy if exists "Users manage own push subs" on public.push_subscriptions;
 create policy "Users manage own push subs" on public.push_subscriptions for all using (auth.uid() = user_id);
+drop policy if exists "Users manage own reminders" on public.savings_reminders;
 create policy "Users manage own reminders" on public.savings_reminders for all using (auth.uid() = user_id);
 
 -- Policies Salons (admin ou membre du salon)
+drop policy if exists "Users view salons they belong to" on public.salons;
 create policy "Users view salons they belong to" on public.salons
   for select using (
     auth.uid() = admin_id or
     exists (select 1 from public.salon_members m where m.salon_id = id and m.user_id = auth.uid())
   );
+drop policy if exists "Admins manage salons" on public.salons;
 create policy "Admins manage salons" on public.salons for all using (auth.uid() = admin_id);
 
+drop policy if exists "Members view salon_members" on public.salon_members;
 create policy "Members view salon_members" on public.salon_members
   for select using (
     exists (select 1 from public.salons s where s.id = salon_id and s.admin_id = auth.uid())
     or user_id = auth.uid()
   );
+drop policy if exists "Admins manage salon_members" on public.salon_members;
 create policy "Admins manage salon_members" on public.salon_members
   for all using (
     exists (select 1 from public.salons s where s.id = salon_id and s.admin_id = auth.uid())
   );
 
+drop policy if exists "Members view salon_votes" on public.salon_votes;
 create policy "Members view salon_votes" on public.salon_votes
   for select using (
     exists (
@@ -234,6 +252,7 @@ create policy "Members view salon_votes" on public.salon_votes
     )
     or exists (select 1 from public.salons s where s.id = salon_votes.salon_id and s.admin_id = auth.uid())
   );
+drop policy if exists "Members cast own vote" on public.salon_votes;
 create policy "Members cast own vote" on public.salon_votes
   for all using (
     exists (
@@ -391,6 +410,12 @@ begin
 exception when duplicate_object then null;
 end $$;
 
+do $$
+begin
+  alter publication supabase_realtime add table public.transactions;
+exception when duplicate_object then null;
+end $$;
+
 -- =====================================================================
 -- ATOMIC INTERNAL TRANSFER BETWEEN TIRELIRES
 -- =====================================================================
@@ -465,8 +490,11 @@ $$ language plpgsql security definer;
 -- SÉCURISATION RLS & PROTECTION DES COLONNES SENSIBLES
 -- =====================================================================
 drop policy if exists "Users manage own dossiers" on public.dossiers;
+drop policy if exists "Users read own dossiers" on public.dossiers;
 create policy "Users read own dossiers" on public.dossiers for select using (auth.uid() = user_id);
+drop policy if exists "Users insert own dossiers" on public.dossiers;
 create policy "Users insert own dossiers" on public.dossiers for insert with check (auth.uid() = user_id and current_amount = 0);
+drop policy if exists "Users update own dossier metadata" on public.dossiers;
 create policy "Users update own dossier metadata" on public.dossiers for update using (auth.uid() = user_id);
 
 -- Empêcher l'utilisateur de modifier lui-même kyc_level, cobac_number ou dossier.current_amount
@@ -539,6 +567,7 @@ create policy "Admins update own salons" on public.salons
 
 -- Salons & Votes : empêcher l'admin de falsifier les votes ou le solde
 drop policy if exists "Admins manage salons" on public.salons;
+drop policy if exists "Admins create salons" on public.salons;
 create policy "Admins create salons" on public.salons for insert with check (auth.uid() = admin_id);
 
 drop policy if exists "Members cast own vote" on public.salon_votes;
@@ -645,13 +674,17 @@ alter table public.audit_logs enable row level security;
 alter table public.tontine_rounds enable row level security;
 alter table public.support_tickets enable row level security;
 
+drop policy if exists "Users view own ledger accounts" on public.ledger_accounts;
 create policy "Users view own ledger accounts" on public.ledger_accounts for select using (auth.uid() = user_id);
+drop policy if exists "Users view own audit logs" on public.audit_logs;
 create policy "Users view own audit logs" on public.audit_logs for select using (auth.uid() = user_id);
+drop policy if exists "Members view tontine rounds" on public.tontine_rounds;
 create policy "Members view tontine rounds" on public.tontine_rounds
   for select using (
     exists (select 1 from public.salons s where s.id = salon_id and s.admin_id = auth.uid())
     or exists (select 1 from public.salon_members m where m.salon_id = salon_id and m.user_id = auth.uid())
   );
+drop policy if exists "Users manage own support tickets" on public.support_tickets;
 create policy "Users manage own support tickets" on public.support_tickets for all using (auth.uid() = user_id);
 
 drop policy if exists "Admins manage tontine rounds" on public.tontine_rounds;
