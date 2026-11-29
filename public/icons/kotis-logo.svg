@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#006446"/>
+  <rect x="36" y="36" width="440" height="440" rx="88" fill="#087f5b" opacity="0.45"/>
+  <text x="50%" y="56%" text-anchor="middle" dominant-baseline="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="290" fill="#ffffff">K</text>
+  <circle cx="384" cy="132" r="46" fill="#c2f43b"/>
+  <path d="M384 108 L404 118 V136 C404 148 395 157 384 161 C373 157 364 148 364 136 V118 Z" fill="#006446"/>
+</svg>

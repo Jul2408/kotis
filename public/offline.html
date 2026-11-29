@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Hors connexion — Kotis Épargne</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4faff;
+      color: #061e28;
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .card {
+      max-width: 420px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 1.25rem;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(6, 30, 40, 0.08);
+    }
+    .logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 1rem;
+      background: #006446;
+      color: #ffffff;
+      font-size: 2rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    h1 { font-size: 1.35rem; margin: 0 0 0.5rem; }
+    p { color: #3e4943; font-size: 0.95rem; line-height: 1.5; margin: 0 0 1.5rem; }
+    button {
+      background: #006446;
+      color: #ffffff;
+      border: none;
+      border-radius: 0.75rem;
+      padding: 0.85rem 1.5rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover { background: #087f5b; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">K</div>
+    <h1>Vous êtes hors connexion</h1>
+    <p>Votre connexion Internet semble interrompue. Vérifiez votre réseau mobile ou Wi-Fi pour retrouver vos tirelires Kotis Épargne.</p>
+    <button onclick="window.location.reload()">Réessayer</button>
+  </div>
+</body>
+</html>
