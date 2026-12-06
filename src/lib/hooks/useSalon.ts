@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, useCallback, useMemo } from "react";
+import { useEffect, useState, useCallback, useMemo, useId } from "react";
 import { createClient, isSupabaseClientConfigured } from "@/lib/supabase/client";
 import { INITIAL_SALON_MEMBERS, type SalonMember } from "@/lib/kotis-data";
 
@@ -8,6 +8,7 @@ export function useSalon(salonId: string | null) {
   const [members, setMembers] = useState<SalonMember[]>(isLive ? [] : INITIAL_SALON_MEMBERS);
   const [status, setStatus] = useState<"active" | "locked" | "executed" | "rejected">("active");
   const [loading, setLoading] = useState(isLive);
+  const channelId = useId();
   const supabase = useMemo(() => createClient(), []);
 
   const loadSalon = useCallback(async () => {
@@ -54,7 +55,7 @@ export function useSalon(salonId: string | null) {
     }, 0);
 
     const channel = supabase
-      .channel("salon:" + salonId)
+      .channel(`salon:${salonId}:${channelId}`)
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "salon_votes", filter: `salon_id=eq.${salonId}` },
@@ -66,7 +67,7 @@ export function useSalon(salonId: string | null) {
       clearTimeout(t);
       supabase.removeChannel(channel);
     };
-  }, [salonId, supabase, loadSalon]);
+  }, [salonId, channelId, supabase, loadSalon]);
 
   return { members, status, loading, refresh: loadSalon };
 }

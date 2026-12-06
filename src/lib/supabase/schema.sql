@@ -778,3 +778,25 @@ $$ language plpgsql security definer;
 
 alter table public.profiles add column if not exists is_frozen boolean not null default false;
 alter table public.profiles add column if not exists daily_deposit_limit bigint not null default 500000;
+alter table public.profiles add column if not exists default_momo text not null default 'mtn';
+alter table public.profiles add column if not exists alert_prefs jsonb not null default '{"ussd":true,"sms":true,"email":true}'::jsonb;
+
+-- =====================================================================
+-- SESSIONS OUVERTES & APPAREILS CONNECTÉS
+-- =====================================================================
+create table if not exists public.user_sessions (
+  id uuid primary key default uuid_generate_v4(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  session_key text not null,
+  device_label text not null,
+  device_type text not null default 'desktop',
+  location text not null default 'Cameroun',
+  ip_address text,
+  last_active_at timestamptz not null default now(),
+  created_at timestamptz not null default now(),
+  unique (user_id, session_key)
+);
+
+alter table public.user_sessions enable row level security;
+drop policy if exists "Users manage own sessions" on public.user_sessions;
+create policy "Users manage own sessions" on public.user_sessions for all using (auth.uid() = user_id);

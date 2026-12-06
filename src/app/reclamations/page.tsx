@@ -32,16 +32,16 @@ export default function ReclamationsPage() {
     isLiveMode
       ? []
       : [
-          {
-            id: "t-init-1",
-            reference: "KTS-SAV-2026-014",
-            category: "depot",
-            subject: "Vérification délai crédit MTN MoMo",
-            transactionRef: "KTS-TX-882310-CMR",
-            status: "resolved",
-            createdAt: "24 Nov. 2026",
-          },
-        ]
+        {
+          id: "t-init-1",
+          reference: "KTS-SAV-2026-014",
+          category: "depot",
+          subject: "Vérification délai crédit MTN MoMo",
+          transactionRef: "KTS-TX-882310-CMR",
+          status: "resolved",
+          createdAt: "24 Nov. 2026",
+        },
+      ]
   );
 
   useEffect(() => {
@@ -83,26 +83,25 @@ export default function ReclamationsPage() {
     setErrorMsg(null);
     if (!subject.trim() || !message.trim()) return;
     setSubmitting(true);
-    const ref = `KTS-SAV-${Date.now().toString().slice(-6)}`;
 
     try {
-      if (user?.id && isSupabaseClientConfigured()) {
-        const supabase = createClient();
-        const { error } = await supabase.from("support_tickets").insert({
-          user_id: user.id,
-          reference: ref,
+      const res = await fetch("/api/reclamations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
           category,
-          transaction_ref: transactionRef.trim() || null,
           subject: subject.trim(),
           message: message.trim(),
-          status: "open",
-        });
-        if (error) {
-          setErrorMsg(error.message);
-          return;
-        }
+          transactionRef: transactionRef.trim() || undefined,
+        }),
+      });
+      const data = (await res.json()) as { error?: string; reference?: string };
+      if (!res.ok) {
+        setErrorMsg(data.error || "Impossible d'envoyer la réclamation.");
+        return;
       }
 
+      const ref = data.reference || `KTS-SAV-${Date.now().toString().slice(-6)}`;
       setTickets((prev) => [
         {
           id: `t-${Date.now()}`,
@@ -252,11 +251,10 @@ export default function ReclamationsPage() {
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-xs font-bold text-primary">#{t.reference}</span>
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
-                        t.status === "resolved"
-                          ? "bg-secondary-fixed text-on-secondary-fixed"
-                          : "bg-amber-100 text-amber-800"
-                      }`}
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${t.status === "resolved"
+                        ? "bg-secondary-fixed text-on-secondary-fixed"
+                        : "bg-amber-100 text-amber-800"
+                        }`}
                     >
                       {t.status === "resolved" ? "Résolu" : "Ouvert"}
                     </span>

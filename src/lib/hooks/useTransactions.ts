@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, useCallback, useMemo } from "react";
+import { useEffect, useState, useCallback, useMemo, useId } from "react";
 import { createClient, isSupabaseClientConfigured } from "@/lib/supabase/client";
 import { INITIAL_TRANSACTIONS, type TransactionItem } from "@/lib/kotis-data";
 
@@ -9,6 +9,7 @@ export function useTransactions(userId: string | null, pageSize = 50) {
   const [loading, setLoading] = useState(isLive);
   const [page, setPage] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
+  const channelId = useId();
   const supabase = useMemo(() => createClient(), []);
 
   const refresh = useCallback(async () => {
@@ -63,7 +64,7 @@ export function useTransactions(userId: string | null, pageSize = 50) {
     }, 0);
 
     const channel = supabase
-      .channel("transactions:" + userId)
+      .channel(`transactions:${userId}:${channelId}`)
       .on(
         "postgres_changes",
         {
@@ -82,7 +83,7 @@ export function useTransactions(userId: string | null, pageSize = 50) {
       clearTimeout(t);
       supabase.removeChannel(channel);
     };
-  }, [isLive, userId, refresh, supabase]);
+  }, [isLive, userId, channelId, refresh, supabase]);
 
   return { transactions, loading, page, setPage, totalCount, refresh };
 }

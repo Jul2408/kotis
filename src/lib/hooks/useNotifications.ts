@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { createClient, isSupabaseClientConfigured } from "@/lib/supabase/client";
 import { useKotisStore } from "@/lib/store/kotis-store";
 
@@ -18,6 +18,7 @@ export function useNotifications(userId: string | null) {
   const [unreadCount, setUnreadCount] = useState(0);
   const setGlobalUnread = useKotisStore((s) => s.setUnreadCount);
   const triggerPopup = useKotisStore((s) => s.triggerPopup);
+  const channelId = useId();
   const supabase = useMemo(() => createClient(), []);
 
   useEffect(() => {
@@ -39,7 +40,7 @@ export function useNotifications(userId: string | null) {
       });
 
     const channel = supabase
-      .channel("notifications:" + userId)
+      .channel(`notifications:${userId}:${channelId}`)
       .on(
         "postgres_changes",
         {
@@ -93,7 +94,7 @@ export function useNotifications(userId: string | null) {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [userId, supabase, setGlobalUnread, triggerPopup]);
+  }, [userId, channelId, supabase, setGlobalUnread, triggerPopup]);
 
   const markAllRead = async () => {
     if (!userId) return;

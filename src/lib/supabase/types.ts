@@ -370,6 +370,38 @@ export interface Database {
         };
         Relationships: [];
       };
+      user_sessions: {
+        Row: {
+          id: string;
+          user_id: string;
+          session_key: string;
+          device_label: string;
+          device_type: string;
+          location: string;
+          ip_address: string | null;
+          last_active_at: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          session_key: string;
+          device_label: string;
+          device_type?: string;
+          location?: string;
+          ip_address?: string | null;
+          last_active_at?: string;
+          created_at?: string;
+        };
+        Update: {
+          device_label?: string;
+          device_type?: string;
+          location?: string;
+          ip_address?: string | null;
+          last_active_at?: string;
+        };
+        Relationships: [];
+      };
       support_tickets: {
         Row: {
           id: string;

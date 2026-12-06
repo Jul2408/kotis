@@ -42,7 +42,17 @@ export default function ParametresPage() {
     }
     return "mtn";
   });
-  const [iphoneSessionActive, setIphoneSessionActive] = useState(true);
+  const [sessions, setSessions] = useState<Array<{
+    id: string;
+    session_key: string;
+    device_label: string;
+    device_type: string;
+    location: string;
+    ip_address: string | null;
+    last_active_at: string;
+  }>>([]);
+  const [currentSessionKey, setCurrentSessionKey] = useState<string>("");
+  const [loadingSessions, setLoadingSessions] = useState(false);
   const [isFrozen, setIsFrozen] = useState(false);
   const [copiedIban, setCopiedIban] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -93,6 +103,53 @@ export default function ParametresPage() {
       cancelled = true;
     };
   }, [authUser?.id, setStoreUser]);
+
+  useEffect(() => {
+    if (!authUser?.id) return;
+    let cancelled = false;
+    setLoadingSessions(true);
+    fetch("/api/sessions")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { currentSessionKey?: string; sessions?: typeof sessions } | null) => {
+        if (!cancelled && data?.sessions) {
+          setSessions(data.sessions);
+          setCurrentSessionKey(data.currentSessionKey || "");
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setLoadingSessions(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [authUser?.id]);
+
+  const handleRevokeSession = async (id: string, label: string) => {
+    try {
+      const res = await fetch(`/api/sessions?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+      if (res.ok) {
+        setSessions((prev) => prev.filter((s) => s.id !== id));
+        showToast(`Session « ${label} » déconnectée.`);
+      }
+    } catch {
+      showToast("Impossible de déconnecter cette session.");
+    }
+  };
+
+  const handleRevokeOtherSessions = async () => {
+    try {
+      const res = await fetch(`/api/sessions?scope=others&currentKey=${encodeURIComponent(currentSessionKey)}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        setSessions((prev) => prev.filter((s) => s.session_key === currentSessionKey));
+        showToast("Toutes les autres sessions ont été déconnectées.");
+      }
+    } catch {
+      showToast("Erreur lors de la déconnexion des autres appareils.");
+    }
+  };
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -785,85 +842,92 @@ export default function ParametresPage() {
 
                     {/* Sessions actives & Appareils autorisés */}
                     <div className="space-y-space-sm pt-space-xs">
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <h3 className="font-title-md text-title-md text-on-surface">
-                          Sessions Ouvertes &amp; Terminaux Enregistrés
+                          Sessions Ouvertes &amp; Appareils Connectés
                         </h3>
-                        <button
-                          onClick={() => {
-                            setIphoneSessionActive(false);
-                            showToast("Toutes les autres sessions ont été déconnectées.");
-                          }}
-                          className="font-label-sm text-label-sm text-error font-semibold hover:underline"
-                          type="button"
-                        >
-                          Déconnecter toutes les autres sessions
-                        </button>
+                        {sessions.length > 1 && (
+                          <button
+                            onClick={handleRevokeOtherSessions}
+                            className="font-label-sm text-label-sm text-error font-semibold hover:underline cursor-pointer"
+                            type="button"
+                          >
+                            Déconnecter tous les autres appareils
+                          </button>
+                        )}
                       </div>
                       <div className="space-y-space-xs">
-                        {/* Session 1 : Actuelle */}
-                        <div className="p-space-sm rounded-xl bg-surface flex items-center justify-between gap-space-sm">
-                          <div className="flex items-center gap-space-sm">
-                            <div className="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
-                              <span className="material-symbols-outlined text-base">laptop_mac</span>
-                            </div>
-                            <div>
-                              <div className="flex items-center gap-space-xs">
-                                <p className="font-label-md text-label-md font-bold text-on-surface">
-                                  MacBook Pro 14&quot; (Chrome 124)
-                                </p>
-                                <span className="px-1.5 py-0.2 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-[10px] font-bold">
-                                  Actuelle
-                                </span>
-                              </div>
-                              <p className="font-body-sm text-body-sm text-on-surface-variant">
-                                Douala, Cameroun • IP : 154.72.168.42
-                              </p>
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-1.5 text-primary font-label-sm text-label-sm font-bold">
-                            <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-                            <span>En ligne</span>
-                          </div>
-                        </div>
-
-                        {/* Session 2 : Téléphone */}
-                        <AnimatePresence>
-                          {iphoneSessionActive && (
-                            <motion.div
-                              initial={{ opacity: 1, height: "auto" }}
-                              exit={{ opacity: 0, height: 0 }}
-                              className="p-space-sm rounded-xl bg-surface flex items-center justify-between gap-space-sm overflow-hidden"
-                            >
-                              <div className="flex items-center gap-space-sm">
-                                <div className="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant">
-                                  <span className="material-symbols-outlined text-base">smartphone</span>
-                                </div>
-                                <div>
-                                  <p className="font-label-md text-label-md font-bold text-on-surface">
-                                    iPhone 14 Pro (Safari iOS 17.4)
-                                  </p>
-                                  <p className="font-body-sm text-body-sm text-on-surface-variant">
-                                    Yaoundé, Cameroun • Hier à 18:42
-                                  </p>
-                                </div>
-                              </div>
-                              <button
-                                onClick={() => {
-                                  setIphoneSessionActive(false);
-                                  showToast("Session iPhone 14 Pro révoquée.");
-                                }}
-                                className="p-1 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container transition-colors"
-                                title="Révoquer cette session"
-                                type="button"
+                        {loadingSessions ? (
+                          <p className="text-xs text-on-surface-variant p-3">Chargement des appareils connectés...</p>
+                        ) : sessions.length === 0 ? (
+                          <p className="text-xs text-on-surface-variant p-3">
+                            Connectez-vous pour afficher vos appareils et positions actives.
+                          </p>
+                        ) : (
+                          sessions.map((sess) => {
+                            const isCurrent = sess.session_key === currentSessionKey;
+                            const iconName =
+                              sess.device_type === "mobile"
+                                ? "smartphone"
+                                : sess.device_type === "tablet"
+                                ? "tablet"
+                                : "laptop_mac";
+                            return (
+                              <div
+                                key={sess.id}
+                                className="p-space-sm rounded-xl bg-surface flex items-center justify-between gap-space-sm"
                               >
-                                <span className="material-symbols-outlined text-lg leading-none">
-                                  logout
-                                </span>
-                              </button>
-                            </motion.div>
-                          )}
-          </AnimatePresence>
+                                <div className="flex items-center gap-space-sm min-w-0">
+                                  <div
+                                    className={`w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0 ${
+                                      isCurrent ? "text-primary" : "text-on-surface-variant"
+                                    }`}
+                                  >
+                                    <span className="material-symbols-outlined text-base">{iconName}</span>
+                                  </div>
+                                  <div className="min-w-0">
+                                    <div className="flex items-center gap-space-xs flex-wrap">
+                                      <p className="font-label-md text-label-md font-bold text-on-surface truncate">
+                                        {sess.device_label}
+                                      </p>
+                                      {isCurrent && (
+                                        <span className="px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-[10px] font-bold">
+                                          Cet appareil
+                                        </span>
+                                      )}
+                                    </div>
+                                    <p className="font-body-sm text-body-sm text-on-surface-variant truncate">
+                                      {sess.location}
+                                      {sess.ip_address ? ` • IP : ${sess.ip_address}` : ""} •{" "}
+                                      {new Date(sess.last_active_at).toLocaleString("fr-FR", {
+                                        day: "2-digit",
+                                        month: "short",
+                                        hour: "2-digit",
+                                        minute: "2-digit",
+                                      })}
+                                    </p>
+                                  </div>
+                                </div>
+                                {isCurrent ? (
+                                  <div className="flex items-center gap-1.5 text-primary font-label-sm text-label-sm font-bold shrink-0">
+                                    <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                                    <span>En ligne</span>
+                                  </div>
+                                ) : (
+                                  <button
+                                    onClick={() => handleRevokeSession(sess.id, sess.device_label)}
+                                    className="px-2.5 py-1.5 rounded-lg text-error hover:bg-error-container text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+                                    title="Déconnecter cet appareil"
+                                    type="button"
+                                  >
+                                    <span className="material-symbols-outlined text-base leading-none">logout</span>
+                                    <span>Déconnecter</span>
+                                  </button>
+                                )}
+                              </div>
+                            );
+                          })
+                        )}
                       </div>
                     </div>
                   </motion.div>
