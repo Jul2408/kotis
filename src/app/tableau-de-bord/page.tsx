@@ -170,17 +170,15 @@ export default function TableauDeBordPage() {
                   Aperçu Stratégique
                 </span>
                 <span className="inline-block w-1.5 h-1.5 rounded-full bg-secondary-fixed" />
-                <span className="font-label-sm text-label-sm text-on-surface-variant font-medium">
-                  Novembre 2026
+                <span className="font-label-sm text-label-sm text-on-surface-variant font-medium capitalize">
+                  {new Date().toLocaleDateString("fr-FR", { month: "long", year: "numeric" })}
                 </span>
               </div>
               <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-                Bonjour, {storeUser?.fullName?.replace(/^M\.\s+/, "") || "Talla Christian"} 👋
+                Bonjour, {storeUser?.fullName?.replace(/^M\.\s+/, "") || "Membre Kotis"} 👋
               </h1>
               <p className="font-body-md text-body-md text-on-surface-variant">
-                Votre argent a un objectif clair. Vous avez atteint{" "}
-                <span className="font-semibold text-primary">68%</span> de votre
-                cible globale d&apos;épargne ce mois-ci.
+                Suivez vos dossiers d&apos;épargne, vos mouvements Mobile Money et votre progression en temps réel.
               </p>
             </div>
             <div className="flex items-center gap-space-sm flex-wrap">
@@ -604,479 +602,92 @@ export default function TableauDeBordPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
-              {customDossiers.map((dossier) => {
-                const pct = Math.min(100, Math.round((dossier.currentAmount / Math.max(1, dossier.targetAmount)) * 100));
-                return (
-                  <motion.div
-                    key={dossier.id}
-                    whileHover={{ y: -4 }}
-                    className="group relative rounded-2xl bg-surface-container-lowest p-space-md shadow-sm hover:shadow-md transition-all flex flex-col justify-between border border-primary/20"
+              {dashboardData.dossiers.length === 0 ? (
+                <div className="col-span-full p-8 rounded-2xl bg-surface-container-lowest border border-outline-variant/40 text-center space-y-3">
+                  <span className="material-symbols-outlined text-4xl text-primary">folder_open</span>
+                  <p className="font-title-md font-bold text-on-surface">Aucun dossier d&apos;épargne pour le moment</p>
+                  <p className="font-body-sm text-on-surface-variant">
+                    Créez votre premier dossier de projet nommé pour commencer à épargner.
+                  </p>
+                  <Link
+                    href="/dossiers/nouveau"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-on-primary font-label-md font-bold"
                   >
-                    <div className="space-y-space-sm">
-                      <div className="flex items-start justify-between">
-                        <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
-                          <span className="material-symbols-outlined text-2xl leading-none">
-                            folder_special
+                    <span className="material-symbols-outlined text-base">add</span>
+                    Créer un dossier
+                  </Link>
+                </div>
+              ) : (
+                dashboardData.dossiers.slice(0, 4).map((rawDossier) => {
+                  const d = rawDossier as {
+                    id: string;
+                    slug: string;
+                    title: string;
+                    category: string;
+                    current_amount?: number;
+                    target_amount?: number;
+                    due_date?: string | null;
+                    tirelires?: Array<{ id: string; name: string; current_amount: number }>;
+                  };
+                  const curr = Number(d.current_amount || 0);
+                  const tgt = Math.max(1, Number(d.target_amount || 100000));
+                  const pct = Math.min(100, Math.round((curr / tgt) * 100));
+                  return (
+                    <motion.div
+                      key={d.id}
+                      whileHover={{ y: -4 }}
+                      className="group relative rounded-2xl bg-surface-container-lowest p-space-md shadow-sm hover:shadow-md transition-all flex flex-col justify-between border border-outline-variant/40"
+                    >
+                      <div className="space-y-space-sm">
+                        <div className="flex items-start justify-between">
+                          <div className="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
+                            <span className="material-symbols-outlined text-2xl leading-none">folder_special</span>
+                          </div>
+                          <span className="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm font-bold">
+                            {d.category || "Projet"}
                           </span>
                         </div>
-                        <span className="px-2 py-0.5 rounded-full bg-secondary-fixed/50 text-on-secondary-fixed-variant font-label-sm text-label-sm font-bold">
-                          {dossier.savingMode === "bloquee" ? "Bloqué" : dossier.savingMode === "objectif" ? "Objectif" : "Libre"}
-                        </span>
-                      </div>
-                      <div>
-                        <h3 className="font-title-lg text-title-lg text-on-surface font-bold truncate">
-                          {dossier.title}
-                        </h3>
-                        <p className="font-body-sm text-body-sm text-on-surface-variant truncate">
-                          {dossier.description || dossier.category}
-                        </p>
-                      </div>
-                      <div className="pt-2">
-                        <div className="flex items-baseline justify-between">
-                          <span className="font-currency-md text-currency-md font-bold text-on-surface">
-                            {new Intl.NumberFormat("fr-FR").format(dossier.currentAmount)}{" "}
-                            <span className="font-label-sm text-label-sm font-normal text-on-surface-variant">FCFA</span>
-                          </span>
-                          <span className="font-label-sm text-label-sm text-on-surface-variant">
-                            sur {new Intl.NumberFormat("fr-FR").format(dossier.targetAmount)}
-                          </span>
+                        <div>
+                          <h3 className="font-title-md text-title-md font-bold text-on-surface truncate">{d.title}</h3>
+                          <p className="font-body-sm text-body-sm text-on-surface-variant">
+                            {(d.tirelires?.length || 0)} tirelire{(d.tirelires?.length || 0) > 1 ? "s" : ""}
+                          </p>
                         </div>
-                        <div className="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden mt-1.5">
-                          <div
-                            style={{ width: `${pct}%` }}
-                            className="bg-gradient-to-r from-primary to-secondary-fixed h-full rounded-full"
-                          />
-                        </div>
-                        <div className="flex justify-between items-center mt-1">
-                          <span className="font-label-sm text-label-sm text-primary font-bold">{pct}% complété</span>
-                          <span className="font-label-sm text-label-sm text-on-surface-variant">{dossier.dueDate}</span>
+                        <div>
+                          <div className="flex items-baseline justify-between mb-1">
+                            <span className="font-currency-md text-currency-md font-bold text-on-surface">
+                              {curr.toLocaleString("fr-FR")} F
+                            </span>
+                            <span className="font-label-sm text-label-sm text-on-surface-variant">
+                              / {tgt.toLocaleString("fr-FR")} F
+                            </span>
+                          </div>
+                          <div className="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+                            <div
+                              className="bg-gradient-to-r from-primary to-secondary-fixed h-full rounded-full"
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                          <div className="flex justify-between items-center mt-1">
+                            <span className="font-label-sm text-label-sm text-primary font-bold">{pct}% complété</span>
+                            <span className="font-label-sm text-label-sm text-on-surface-variant">
+                              {d.due_date ? new Date(d.due_date).toLocaleDateString("fr-FR") : "Flexible"}
+                            </span>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                    <div className="mt-space-md pt-space-xs">
-                      <Link
-                        href={`/dossiers/${dossier.slug}`}
-                        className="block text-center w-full py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md font-bold transition-colors"
-                      >
-                        Gérer le dossier
-                      </Link>
-                    </div>
-                  </motion.div>
-                );
-              })}
-              {/* Dossier 1: Projet Maison */}
-              <motion.div
-                whileHover={{ y: -4 }}
-                className="group relative rounded-2xl bg-surface-container-lowest p-space-md shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
-              >
-                <div className="space-y-space-sm">
-                  <div className="flex items-start justify-between">
-                    <div className="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
-                      <span className="material-symbols-outlined text-2xl leading-none">
-                        roofing
-                      </span>
-                    </div>
-                    <span className="px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label-sm text-label-sm font-bold flex items-center gap-1">
-                      <span className="material-symbols-outlined text-[13px] leading-none text-primary">
-                        lock
-                      </span>
-                      Mixte (1 Bloquée)
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="font-title-lg text-title-lg text-on-surface font-bold">
-                      Projet Maison
-                    </h3>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">
-                      Achat terrain &amp; maçonnerie
-                    </p>
-                  </div>
-                  {/* Balances */}
-                  <div className="pt-2">
-                    <div className="flex items-baseline justify-between">
-                      <span className="font-currency-md text-currency-md font-bold text-on-surface">
-                        145 000{" "}
-                        <span className="font-label-sm text-label-sm font-normal text-on-surface-variant">
-                          FCFA
-                        </span>
-                      </span>
-                      <span className="font-label-sm text-label-sm text-on-surface-variant">
-                        sur 300 000
-                      </span>
-                    </div>
-                    {/* Progress Bar */}
-                    <div className="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden mt-1.5">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: "48%" }}
-                        transition={{ duration: 0.8, ease: "easeOut" }}
-                        className="bg-gradient-to-r from-primary to-secondary-fixed h-full rounded-full"
-                      />
-                    </div>
-                    <div className="flex justify-between items-center mt-1">
-                      <span className="font-label-sm text-label-sm text-primary font-bold">
-                        48% complété
-                      </span>
-                      <span className="font-label-sm text-label-sm text-on-surface-variant">
-                        Plus que 155 000 FCFA
-                      </span>
-                    </div>
-                  </div>
-                  {/* Tirelires inside */}
-                  <div className="pt-2 space-y-1.5">
-                    <Link
-                      href="/dossiers/projet-maison/fondations"
-                      className="flex items-center justify-between p-2 rounded-lg bg-surface-container-low text-xs hover:bg-surface-container transition-colors"
-                    >
-                      <div className="flex items-center gap-1.5">
-                        <span className="material-symbols-outlined text-sm text-primary leading-none">
-                          lock_clock
-                        </span>
-                        <span className="font-medium text-on-surface">
-                          Fondations
-                        </span>
+                      <div className="mt-space-md pt-space-xs">
+                        <Link
+                          href={`/dossiers/${d.slug}`}
+                          className="block text-center w-full py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md font-bold transition-colors"
+                        >
+                          Gérer le dossier
+                        </Link>
                       </div>
-                      <span className="font-label-sm text-label-sm text-on-surface-variant font-semibold">
-                        15 Déc.
-                      </span>
-                    </Link>
-                    <div className="flex items-center justify-between p-2 rounded-lg bg-surface-container-low text-xs">
-                      <div className="flex items-center gap-1.5">
-                        <span className="material-symbols-outlined text-sm text-primary leading-none">
-                          flag
-                        </span>
-                        <span className="font-medium text-on-surface">
-                          Matériaux
-                        </span>
-                      </div>
-                      <span className="font-label-sm text-label-sm text-primary font-semibold">
-                        Objectif
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between p-2 rounded-lg bg-surface-container-low text-xs">
-                      <div className="flex items-center gap-1.5">
-                        <span className="material-symbols-outlined text-sm text-primary leading-none">
-                          task_alt
-                        </span>
-                        <span className="font-medium text-on-surface">
-                          Plans architecte
-                        </span>
-                      </div>
-                      <span className="font-label-sm text-label-sm text-primary font-semibold">
-                        Terminé
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div className="mt-space-md pt-space-xs">
-                  <Link
-                    href="/dossiers/projet-maison"
-                    className="block text-center w-full py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md font-bold transition-colors"
-                  >
-                    Gérer le dossier
-                  </Link>
-                </div>
-              </motion.div>
-
-              {/* Dossier 2: Famille & Enfants */}
-              <motion.div
-                whileHover={{ y: -4 }}
-                className="group relative rounded-2xl bg-surface-container-lowest p-space-md shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
-              >
-                <div className="space-y-space-sm">
-                  <div className="flex items-start justify-between">
-                    <div className="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
-                      <span className="material-symbols-outlined text-2xl leading-none">
-                        family_restroom
-                      </span>
-                    </div>
-                    <span className="px-2 py-0.5 rounded-full bg-secondary-fixed/40 text-on-secondary-fixed-variant font-label-sm text-label-sm font-bold">
-                      Éducation &amp; Soins
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="font-title-lg text-title-lg text-on-surface font-bold">
-                      Famille &amp; Enfants
-                    </h3>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">
-                      Scolarité et imprévus médicaux
-                    </p>
-                  </div>
-                  {/* Balances */}
-                  <div className="pt-2">
-                    <div className="flex items-baseline justify-between">
-                      <span className="font-currency-md text-currency-md font-bold text-on-surface">
-                        45 000{" "}
-                        <span className="font-label-sm text-label-sm font-normal text-on-surface-variant">
-                          FCFA
-                        </span>
-                      </span>
-                      <span className="font-label-sm text-label-sm text-on-surface-variant">
-                        sur 60 000
-                      </span>
-                    </div>
-                    <div className="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden mt-1.5">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: "75%" }}
-                        transition={{ duration: 0.8, ease: "easeOut" }}
-                        className="bg-gradient-to-r from-primary to-secondary-fixed h-full rounded-full"
-                      />
-                    </div>
-                    <div className="flex justify-between items-center mt-1">
-                      <span className="font-label-sm text-label-sm text-primary font-bold">
-                        75% complété
-                      </span>
-                      <span className="font-label-sm text-label-sm text-on-surface-variant">
-                        Plus que 15 000 FCFA
-                      </span>
-                    </div>
-                  </div>
-                  {/* Tirelires inside */}
-                  <div className="pt-2 space-y-1.5">
-                    <div className="flex items-center justify-between p-2 rounded-lg bg-surface-container-low text-xs">
-                      <div className="flex items-center gap-1.5">
-                        <span className="material-symbols-outlined text-sm text-primary leading-none">
-                          school
-                        </span>
-                        <span className="font-medium text-on-surface">
-                          Scolarité Septembre
-                        </span>
-                      </div>
-                      <span className="font-label-sm text-label-sm text-primary font-semibold">
-                        Objectif
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between p-2 rounded-lg bg-surface-container-low text-xs">
-                      <div className="flex items-center gap-1.5">
-                        <span className="material-symbols-outlined text-sm text-primary leading-none">
-                          emergency
-                        </span>
-                        <span className="font-medium text-on-surface">
-                          Santé &amp; Imprévus
-                        </span>
-                      </div>
-                      <span className="font-label-sm text-label-sm text-secondary font-semibold">
-                        Flexible
-                      </span>
-                    </div>
-                    <Link
-                      href="/dossiers/nouveau"
-                      className="p-2 rounded-lg bg-surface-container-lowest border border-dashed border-outline-variant flex items-center justify-center text-xs text-on-surface-variant hover:text-primary cursor-pointer transition-colors"
-                    >
-                      <span className="material-symbols-outlined text-sm leading-none mr-1">
-                        add
-                      </span>
-                      Ajouter une sous-tirelire
-                    </Link>
-                  </div>
-                </div>
-                <div className="mt-space-md pt-space-xs">
-                  <Link
-                    href="/dossiers"
-                    className="block text-center w-full py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md font-bold transition-colors"
-                  >
-                    Gérer le dossier
-                  </Link>
-                </div>
-              </motion.div>
-
-              {/* Dossier 3: Business & Commerce */}
-              <motion.div
-                whileHover={{ y: -4 }}
-                className="group relative rounded-2xl bg-surface-container-lowest p-space-md shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
-              >
-                <div className="space-y-space-sm">
-                  <div className="flex items-start justify-between">
-                    <div className="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
-                      <span className="material-symbols-outlined text-2xl leading-none">
-                        storefront
-                      </span>
-                    </div>
-                    <span className="px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm font-bold">
-                      Commercial
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="font-title-lg text-title-lg text-on-surface font-bold">
-                      Business &amp; Commerce
-                    </h3>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">
-                      Stock d&apos;articles &amp; trésorerie
-                    </p>
-                  </div>
-                  {/* Balances */}
-                  <div className="pt-2">
-                    <div className="flex items-baseline justify-between">
-                      <span className="font-currency-md text-currency-md font-bold text-on-surface">
-                        35 000{" "}
-                        <span className="font-label-sm text-label-sm font-normal text-on-surface-variant">
-                          FCFA
-                        </span>
-                      </span>
-                      <span className="font-label-sm text-label-sm text-on-surface-variant">
-                        sur 50 000
-                      </span>
-                    </div>
-                    <div className="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden mt-1.5">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: "70%" }}
-                        transition={{ duration: 0.8, ease: "easeOut" }}
-                        className="bg-gradient-to-r from-primary to-secondary-fixed h-full rounded-full"
-                      />
-                    </div>
-                    <div className="flex justify-between items-center mt-1">
-                      <span className="font-label-sm text-label-sm text-primary font-bold">
-                        70% complété
-                      </span>
-                      <span className="font-label-sm text-label-sm text-on-surface-variant">
-                        Plus que 15 000 FCFA
-                      </span>
-                    </div>
-                  </div>
-                  {/* Tirelires inside */}
-                  <div className="pt-2 space-y-1.5">
-                    <div className="flex items-center justify-between p-2 rounded-lg bg-surface-container-low text-xs">
-                      <div className="flex items-center gap-1.5">
-                        <span className="material-symbols-outlined text-sm text-primary leading-none">
-                          inventory_2
-                        </span>
-                        <span className="font-medium text-on-surface">
-                          Stock initial
-                        </span>
-                      </div>
-                      <span className="font-label-sm text-label-sm text-on-surface-variant font-semibold">
-                        30 Nov.
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between p-2 rounded-lg bg-surface-container-low text-xs">
-                      <div className="flex items-center gap-1.5">
-                        <span className="material-symbols-outlined text-sm text-primary leading-none">
-                          account_balance_wallet
-                        </span>
-                        <span className="font-medium text-on-surface">
-                          Fond de roulement
-                        </span>
-                      </div>
-                      <span className="font-label-sm text-label-sm text-secondary font-semibold">
-                        Flexible
-                      </span>
-                    </div>
-                    <Link
-                      href="/dossiers/nouveau"
-                      className="p-2 rounded-lg bg-surface-container-lowest border border-dashed border-outline-variant flex items-center justify-center text-xs text-on-surface-variant hover:text-primary cursor-pointer transition-colors"
-                    >
-                      <span className="material-symbols-outlined text-sm leading-none mr-1">
-                        add
-                      </span>
-                      Ajouter une sous-tirelire
-                    </Link>
-                  </div>
-                </div>
-                <div className="mt-space-md pt-space-xs">
-                  <Link
-                    href="/dossiers"
-                    className="block text-center w-full py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md font-bold transition-colors"
-                  >
-                    Gérer le dossier
-                  </Link>
-                </div>
-              </motion.div>
-
-              {/* Dossier 4: Fonds d'Urgence */}
-              <motion.div
-                whileHover={{ y: -4 }}
-                className="group relative rounded-2xl bg-surface-container-lowest p-space-md shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
-              >
-                <div className="space-y-space-sm">
-                  <div className="flex items-start justify-between">
-                    <div className="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
-                      <span className="material-symbols-outlined text-2xl leading-none">
-                        shield
-                      </span>
-                    </div>
-                    <span className="px-2 py-0.5 rounded-full bg-tertiary-fixed/30 text-on-tertiary-fixed-variant font-label-sm text-label-sm font-bold">
-                      100% Flexible
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="font-title-lg text-title-lg text-on-surface font-bold">
-                      Fonds d&apos;Urgence
-                    </h3>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">
-                      Coussin de sécurité disponible
-                    </p>
-                  </div>
-                  {/* Balances */}
-                  <div className="pt-2">
-                    <div className="flex items-baseline justify-between">
-                      <span className="font-currency-md text-currency-md font-bold text-on-surface">
-                        20 000{" "}
-                        <span className="font-label-sm text-label-sm font-normal text-on-surface-variant">
-                          FCFA
-                        </span>
-                      </span>
-                      <span className="font-label-sm text-label-sm text-on-surface-variant">
-                        sur 25 000
-                      </span>
-                    </div>
-                    <div className="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden mt-1.5">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: "80%" }}
-                        transition={{ duration: 0.8, ease: "easeOut" }}
-                        className="bg-gradient-to-r from-primary to-secondary-fixed h-full rounded-full"
-                      />
-                    </div>
-                    <div className="flex justify-between items-center mt-1">
-                      <span className="font-label-sm text-label-sm text-primary font-bold">
-                        80% complété
-                      </span>
-                      <span className="font-label-sm text-label-sm text-on-surface-variant">
-                        Plus que 5 000 FCFA
-                      </span>
-                    </div>
-                  </div>
-                  {/* Tirelires inside */}
-                  <div className="pt-2 space-y-1.5">
-                    <div className="flex items-center justify-between p-2 rounded-lg bg-surface-container-low text-xs">
-                      <div className="flex items-center gap-1.5">
-                        <span className="material-symbols-outlined text-sm text-primary leading-none">
-                          lock_open
-                        </span>
-                        <span className="font-medium text-on-surface">
-                          Coussin de sécurité
-                        </span>
-                      </div>
-                      <span className="font-label-sm text-label-sm text-secondary font-semibold">
-                        24h/24 7j/7
-                      </span>
-                    </div>
-                    <div className="p-2 rounded-lg bg-surface-container-low flex items-center justify-between text-xs text-on-surface-variant">
-                      <span>Rendement estimé :</span>
-                      <span className="font-bold text-primary">+3.5% / an</span>
-                    </div>
-                    <Link
-                      href="/dossiers/nouveau"
-                      className="p-2 rounded-lg bg-surface-container-lowest border border-dashed border-outline-variant flex items-center justify-center text-xs text-on-surface-variant hover:text-primary cursor-pointer transition-colors"
-                    >
-                      <span className="material-symbols-outlined text-sm leading-none mr-1">
-                        add
-                      </span>
-                      Ajouter une sous-tirelire
-                    </Link>
-                  </div>
-                </div>
-                <div className="mt-space-md pt-space-xs">
-                  <Link
-                    href="/dossiers"
-                    className="block text-center w-full py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md font-bold transition-colors"
-                  >
-                    Gérer le dossier
-                  </Link>
-                </div>
-              </motion.div>
+                    </motion.div>
+                  );
+                })
+              )}
             </div>
           </motion.section>
 

@@ -123,6 +123,7 @@ export function useDashboard(userId: string | null) {
             city: profRes.data.city,
             cobacNumber: profRes.data.cobac_number,
             kycLevel: profRes.data.kyc_level,
+            role: (profRes.data as { role?: "user" | "admin" | "super_admin" }).role || "user",
           });
         }
 

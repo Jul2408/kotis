@@ -24,13 +24,19 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const unreadCount = useKotisStore((s) => s.unreadNotificationsCount);
   const user = useKotisStore((s) => s.user);
 
-  const initials = (user?.fullName || "M. Talla Christian")
+  const isAdmin = user?.role === "super_admin" || user?.role === "admin";
+  const allNavItems = isAdmin
+    ? [...navItems, { href: "/admin", icon: "admin_panel_settings", label: "Super Admin" }]
+    : navItems;
+
+  const initials = (user?.fullName || "Kotis")
     .replace(/^M\.\s+/, "")
     .split(" ")
+    .filter(Boolean)
     .map((p) => p[0])
     .join("")
     .slice(0, 2)
-    .toUpperCase();
+    .toUpperCase() || "KT";
 
   return (
     <div className="flex min-h-screen bg-surface">
@@ -50,7 +56,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
         {/* Nav */}
         <nav className="flex-1 px-3 py-4 flex flex-col gap-1 overflow-y-auto">
-          {navItems.map((item) => {
+          {allNavItems.map((item) => {
             const isActive = pathname === item.href || pathname.startsWith(item.href + "/");
             const showBadge = item.href === "/notifications" && unreadCount > 0;
             return (
@@ -94,10 +100,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             </div>
             <div className="flex flex-col flex-1 min-w-0">
               <span className="font-label-lg text-label-lg text-on-surface font-semibold truncate">
-                {user?.fullName || "M. Talla Christian"}
+                {user?.fullName || "Mon compte Kotis"}
               </span>
               <span className="font-label-sm text-label-sm text-on-surface-variant truncate">
-                {user?.city || "Bastos Yaoundé"}
+                {user?.city || "Cameroun"}
               </span>
             </div>
             <LogoutButton />
@@ -135,17 +141,17 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   </div>
                   <div className="flex flex-col">
                     <span className="font-label-md text-label-md font-bold text-on-surface">
-                      {user?.fullName || "M. Talla Christian"}
+                      {user?.fullName || "Mon compte Kotis"}
                     </span>
                     <span className="font-label-sm text-[10px] text-on-surface-variant">
-                      {user?.city || "Bastos Yaoundé"}
+                      {user?.city || "Cameroun"}
                     </span>
                   </div>
                 </div>
                 <LogoutButton />
               </div>
 
-              {navItems.slice(5).map((item) => {
+              {allNavItems.slice(5).map((item) => {
                 const isActive = pathname === item.href || pathname.startsWith(item.href + "/");
                 return (
                   <Link

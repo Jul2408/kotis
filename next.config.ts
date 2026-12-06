@@ -41,6 +41,16 @@ const nextConfig: NextConfig = {
       { source: "/settings", destination: "/parametres", permanent: true },
       { source: "/epargne", destination: "/epargne-groupe", permanent: false },
       { source: "/depot", destination: "/depots-retraits", permanent: false },
+      { source: "/depots-retraits/simulation-ussd", destination: "/depots-retraits", permanent: true },
+      { source: "/depots-retraits/validation", destination: "/transactions", permanent: true },
+      { source: "/dossiers/projet-maison", destination: "/dossiers", permanent: true },
+      { source: "/dossiers/projet-maison/fondations", destination: "/dossiers", permanent: true },
+      { source: "/epargne-groupe/adhesion", destination: "/epargne-groupe", permanent: true },
+      { source: "/epargne-groupe/deblocage", destination: "/epargne-groupe", permanent: true },
+      { source: "/epargne-groupe/invitation", destination: "/epargne-groupe", permanent: true },
+      { source: "/epargne-groupe/recu-sms", destination: "/epargne-groupe", permanent: true },
+      { source: "/epargne-groupe/refus", destination: "/epargne-groupe", permanent: true },
+      { source: "/epargne-groupe/vote", destination: "/epargne-groupe", permanent: true },
     ];
   },
 };

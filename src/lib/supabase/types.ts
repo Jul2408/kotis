@@ -22,6 +22,7 @@ export interface Database {
           monthly_savings_target: number;
           is_frozen: boolean;
           daily_deposit_limit: number;
+          role: "user" | "admin" | "super_admin";
           created_at: string;
           updated_at: string;
         };
@@ -37,6 +38,7 @@ export interface Database {
           monthly_savings_target?: number;
           is_frozen?: boolean;
           daily_deposit_limit?: number;
+          role?: "user" | "admin" | "super_admin";
           created_at?: string;
           updated_at?: string;
         };

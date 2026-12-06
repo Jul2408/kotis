@@ -800,3 +800,40 @@ create table if not exists public.user_sessions (
 alter table public.user_sessions enable row level security;
 drop policy if exists "Users manage own sessions" on public.user_sessions;
 create policy "Users manage own sessions" on public.user_sessions for all using (auth.uid() = user_id);
+
+-- =====================================================================
+-- SUPER ADMIN ROLE & REALTIME ADMIN TABLES
+-- =====================================================================
+alter table public.profiles add column if not exists role text not null default 'user' check (role in ('user', 'admin', 'super_admin'));
+
+create or replace function public.protect_profile_sensitive_columns()
+returns trigger as $$
+begin
+  if current_setting('request.jwt.claim.role', true) is distinct from 'service_role' then
+    new.kyc_level := old.kyc_level;
+    new.cobac_number := old.cobac_number;
+    new.role := old.role;
+  end if;
+  return new;
+end;
+$$ language plpgsql;
+
+update public.profiles set role = 'super_admin' where lower(email) = 'mbeleglaurent0@gmail.com';
+
+do $$
+begin
+  alter publication supabase_realtime add table public.profiles;
+exception when duplicate_object then null;
+end $$;
+
+do $$
+begin
+  alter publication supabase_realtime add table public.support_tickets;
+exception when duplicate_object then null;
+end $$;
+
+do $$
+begin
+  alter publication supabase_realtime add table public.salons;
+exception when duplicate_object then null;
+end $$;

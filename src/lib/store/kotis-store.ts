@@ -8,6 +8,7 @@ export interface KotisUser {
   city: string;
   cobacNumber: string;
   kycLevel: number;
+  role?: "user" | "admin" | "super_admin";
   avatarUrl?: string;
 }
 
@@ -84,16 +85,9 @@ interface KotisStore {
 export const useKotisStore = create<KotisStore>()(
   persist(
     (set) => ({
-      user: {
-        id: "demo-talla-christian",
-        fullName: "M. Talla Christian",
-        phone: "+237 670 89 21 04",
-        city: "Bastos Yaoundé",
-        cobacNumber: "N°BK-YAO-019",
-        kycLevel: 2,
-      },
-      totalBalance: 245000,
-      unreadNotificationsCount: 2,
+      user: null,
+      totalBalance: 0,
+      unreadNotificationsCount: 0,
       customDossiers: [],
       pendingOperation: null,
       storeTransactions: [],
